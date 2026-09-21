@@ -1,12 +1,17 @@
 #!/bin/bash
 
 CURRENT_TICKET=$(git b | grep "*" | cut -d "/" -f 2 | cut -d "-" -f 1,2)
-TIME_LOG=${2:-""}
 
-COMMIT_MSG="$1 $CURRENT_TICKET"
+read -p "type: " TYPE
+read -p "scope (optional: empty by default): " SCOPE
+read -p "message: " MSG
 
-if [[ -n $TIME_LOG ]]; then
-  COMMIT_MSG="$COMMIT_MSG #time $TIME_LOG"
+PREFIX="$TYPE"
+
+if [[ -n $SCOPE ]]; then
+  PREFIX="$TYPE($SCOPE)"
 fi
 
-git commit -m "$COMMIT_MSG" ${@:3}
+COMMIT_MSG="$PREFIX: $MSG $CURRENT_TICKET"
+
+git commit -m "$COMMIT_MSG" "$@"
