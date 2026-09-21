@@ -1,3 +1,38 @@
 #!/bin/bash
 
-ls | xargs -t -I{} git -C {} $@
+function show_help() {
+    cat << EOF
+Usage: gitall [OPTION...] [COMMAND] [ARGUMENTS]
+
+Runs a git command in every folder of the current directory.
+
+  -f    Extended regex the folder names have to match (optional: all by default)
+  -?    Prints this help
+
+Examples:
+  gitall status -sb
+  gitall -f '^skillbourg-' checkout main
+  gitall -f '^skillbourg-' pull
+EOF
+}
+
+FILTER=""
+
+while getopts "f:h?" opt; do
+    case "$opt" in
+    f)  FILTER=$OPTARG
+        ;;
+    h|\?)
+        show_help
+        exit 0
+        ;;
+    esac
+done
+shift $((OPTIND -1))
+
+if [[ -z "$1" ]]; then
+    show_help
+    exit 1
+fi
+
+ls | grep -E "$FILTER" | xargs -t -I{} git -C {} "$@"
