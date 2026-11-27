@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# Resume a Claude Code session: by ID/name if given, otherwise via the session picker.
+exec claude --resume ${1:+"$1"}

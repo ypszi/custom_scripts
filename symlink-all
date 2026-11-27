@@ -9,6 +9,9 @@ symlink cpi
 echo "Creating symlink for cpr"
 symlink cpr
 
+echo "Creating symlink for clr"
+symlink clr
+
 echo "Creating symlink for dfps"
 symlink ./docker/dfps
 
